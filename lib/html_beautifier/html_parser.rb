@@ -53,7 +53,8 @@ module HtmlBeautifier
 
     # Frozen all the way down, interpolated regexps included: #freeze alone
     # leaves the rows mutable, and a non-main Ractor could not read the table.
-    Ractor.make_shareable(MAPPINGS)
+    # JRuby and TruffleRuby have no Ractor.
+    Ractor.make_shareable(MAPPINGS) if defined?(Ractor)
 
     def initialize
       super do |p|
