@@ -2,6 +2,8 @@
 
 ## 1.5.0 (unreleased)
 
+* Make `HtmlBeautifier.beautify` usable from a non-main Ractor (Ruby >= 4.0):
+  the parser table and the version string are frozen all the way down.
 * Fix a crash on tags split over several lines: `<input\n class="x"\n/>` no
   longer raises "Unmatched sequence".
 * Keep a > inside a quoted attribute value from ending the tag, which fixes

@@ -51,6 +51,10 @@ module HtmlBeautifier
       [%r{<},                                                   :text],
     ].freeze
 
+    # Frozen all the way down, interpolated regexps included: #freeze alone
+    # leaves the rows mutable, and a non-main Ractor could not read the table.
+    Ractor.make_shareable(MAPPINGS)
+
     def initialize
       super do |p|
         MAPPINGS.each do |regexp, method|

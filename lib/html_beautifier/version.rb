@@ -6,6 +6,6 @@ module HtmlBeautifier # :nodoc:
     MINOR = 5
     TINY = 0
 
-    STRING = [MAJOR, MINOR, TINY].join(".")
+    STRING = [MAJOR, MINOR, TINY].join(".").freeze
   end
 end
